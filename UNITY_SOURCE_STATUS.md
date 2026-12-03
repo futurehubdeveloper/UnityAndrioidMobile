@@ -16,3 +16,13 @@
 **What completion means:** A Unity project that opens cleanly, contains both fully playable maps, runs on Android, respects exact story and gameplay rules from the approved web game, and passes real device QA. This is **not finished yet**.
 
 The separate website/browser repo \`futurehubdeveloper/DynastyofHeros\` remains untouched.
+
+
+## Automated checks (3 December 2026)
+
+- **PASS:** .NET 8 C# Village rules compiled and **18/18** unit smoke tests succeeded.
+- **PASS:** All **6 Unity C# scripts** parsed with Roslyn (no syntax errors).
+- **NOT RUN:** Unity Editor project compilation, scene rendering and gameplay.
+- **NOT RUN:** Android APK build and device play-test.
+
+[Verified GitHub Actions check](https://github.com/futurehubdeveloper/UnityAndrioidMobile/actions/runs/47060840117)
