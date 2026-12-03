@@ -11,7 +11,7 @@ namespace DynastyOfHeroes.Mobile {
     }
     public sealed class VillageUnit {
         public string Id, DisplayName, Role, Rank, Weapon;
-        public bool Enemy, Moved, Acted, Defending, Escaped, Slipped;
+        public bool Enemy, Moved, Acted, Defending, Escaped, Slipped, NextHookRight;
         public int Level, X, Y, HP, MP, DazeTurns, ValorTurns;
         public int RankFactor { get { return Rank=="Legend" ? 9 : Rank=="Epic" ? 7 : Rank=="Master" ? 5 : 4; } }
         public int MaxHP { get { return 10*Level*RankFactor; } }
@@ -160,6 +160,8 @@ namespace DynastyOfHeroes.Mobile {
                 random.NextDouble()<(a.Enemy ? 0.25 : 0.50)){
                 b.DazeTurns=Mathf.Max(b.DazeTurns,1);e.Dazed=true;
             }
+            if(a.Id=="general"&&(skill==VillageSkill.LeftHook||skill==VillageSkill.RightHook))
+                a.NextHookRight=!a.NextHookRight;
             CheckResult();
             e.Message=a.DisplayName+" hit "+b.DisplayName+" for "+e.Damage+
                 (e.Critical?" (CRITICAL)":"")+(e.Dazed?" (DAZE)":"")+(e.Knockback?" (PUSH)":"");
