@@ -4,7 +4,7 @@ These are test instructions, **not passed results**; Unity Editor and an Android
 
 1. In Unity Hub open the mobile repository with Unity **6000.6.11f1**.
 2. Unity Editor menu → **Dynasty of Heroes → Mobile Test → Create or Open Scene**.
-3. Press Play. On the main menu select **VILLAGE ESCAPE · TEST**.
+3. Press Play. On the main menu select **VILLAGE ESCAPE · TEST**. Watch the three woodcutters approach the bridge in their tucked pasoes, turn toward the patrol, and run for the village. Pause to check the folds over the knees. Let the shot finish or tap **Skip to battle** to open the board. Re-enter from the menu to check that the scene starts fresh.
 4. The board should contain General Min Sithu (level 54), Nga Tint (level 42), Nga Pyae Wa (level 34), the Royal Commander (level 60), and five level-45 Royal Guards.
 5. Select General Min Sithu. Tap Move, then a reachable tile (maximum 3 steps). His feet should visibly step to the tile. Tiles through the well (9,5) and occupied squares must not be passable.
 6. Select Nga Tint, move toward a Royal Guard, select **Pa Khone Tite** and tap a target at range 1. Check 1-tile knockback and 2-turn daze. If blocked, the target should not pass through another unit.

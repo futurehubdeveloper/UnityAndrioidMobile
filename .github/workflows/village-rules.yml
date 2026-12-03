@@ -2,7 +2,8 @@ name: Village Escape C# rules
 on:
   push:
     paths:
-      - "Assets/Scripts/DOHVillageRules.cs"
+      - "Assets/**/*.cs"
+      - "Assets/Resources/Bridge/**"
       - "Tests/RulesOnly/**"
       - ".github/workflows/village-rules.yml"
       - "Tests/SyntaxCheck/**"

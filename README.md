@@ -7,6 +7,8 @@
 The mobile repository now includes a **native Unity C# combat map** that can be opened directly in Unity Editor. It is **not a WebView and does not run HTML/JavaScript gameplay**.
 
 **Implemented as source code:**
+
+- Before Village Escape combat, the bridge cutscene shows General Min Sithu and his sons returning from cutting wood in hitched working pasoes. Watch the scene or tap **Skip to battle**. The three costumes use native Unity skinned meshes and baked walk/run motion.
 - Native main menu with New Game (Myanmar / English), Settings, Credits and **Village Escape · Test** button.
 - Stage 2 **Village Escape** 16×10 grid plus hut-approach rows, village well, puddles and three-tile golden escape gate.
 - All three original heroes versus the Royal Commander and five Royal Guards, with original web-source levels and rank multipliers.

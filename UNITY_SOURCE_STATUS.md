@@ -7,6 +7,7 @@
 | Native main menu + Settings + Credits | YES (basic) | NO | NO | NO |
 | Village Escape tactical board/rules | YES (playable-test candidate) | NO | NO | NO |
 | Unit movement and combat test figures | YES (procedural test rig) | NO | NO | NO |
+| Bridge opening and working pasoes | YES (native skinned FBX cast, clips and bilingual scene) | NO | NO | NO |
 | Original GLB source models | YES (4 source GLBs) | NO | NO | NO |
 | Palace story sequence | PARTIAL text preview only | NO | NO | NO |
 | Full Palace Escape stealth gameplay | NO | NO | NO | NO |

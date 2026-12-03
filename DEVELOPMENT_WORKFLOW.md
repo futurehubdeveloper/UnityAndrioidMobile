@@ -25,6 +25,7 @@
 | --- | --- | --- | --- | --- | --- |
 | MENU-001 | pending | Approved visual direction; interaction parity pending | Prototype only | No | No |
 | PALACE-001 | pending | Original browser implementation exists; cutscene QA pending | Prototype only | No | No |
+| BRIDGE-001 | `ec528c42ca3422d01a9416565a37146795a640ec` | Woodcutting work wrap and bridge beats | Native skinned cast, bilingual dialogue and opening before Village Escape | FBX reimport and pose checks | Pending |
 | VILLAGE-002 | pending | Original browser implementation exists; battle QA pending | Prototype only | No | No |
 
 ## Acceptance notes

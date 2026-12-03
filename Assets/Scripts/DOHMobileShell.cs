@@ -5,9 +5,10 @@ namespace DynastyOfHeroes.Mobile {
     // Launches the native Unity game. Web pages and JavaScript are never loaded.
     [DisallowMultipleComponent]
     public sealed class DOHMobileShell : MonoBehaviour {
-        enum ScreenMode { Menu, Story, Settings, Credits, Battle }
+        enum ScreenMode { Menu, Story, Settings, Credits, Bridge, Battle }
         ScreenMode mode=ScreenMode.Menu;
         DOHVillageGame battle;
+        DOHBridgeOpening bridge;
         Texture2D wallpaper,gradient;
         int storyLine;
         bool myanmar;
@@ -63,13 +64,27 @@ namespace DynastyOfHeroes.Mobile {
             gradient.Apply();
         }
         void OnDestroy(){if(gradient!=null)Destroy(gradient);}
+        void StartBridge(){
+            mode=ScreenMode.Bridge;
+            var stage=new GameObject("Village bridge opening");
+            stage.transform.SetParent(transform,false);
+            bridge=stage.AddComponent<DOHBridgeOpening>();
+            bridge.Open(myanmar,StartBattle,BackToMenu);
+        }
+        void CloseBridge(){
+            if(bridge==null)return;
+            bridge.gameObject.SetActive(false);
+            Destroy(bridge.gameObject);bridge=null;
+        }
         void StartBattle(){
+            CloseBridge();
             if(battle!=null)Destroy(battle);
             mode=ScreenMode.Battle;
             battle=gameObject.AddComponent<DOHVillageGame>();
             battle.Open(BackToMenu);
         }
         void BackToMenu(){
+            CloseBridge();
             if(battle!=null){Destroy(battle);battle=null;}
             mode=ScreenMode.Menu;
         }
@@ -90,7 +105,7 @@ namespace DynastyOfHeroes.Mobile {
             small=new GUIStyle(body){fontSize=18};
         }
         void OnGUI(){
-            if(mode==ScreenMode.Battle)return;
+            if(mode==ScreenMode.Battle || mode==ScreenMode.Bridge)return;
             Styles();
             var old=GUI.matrix;
             float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
@@ -103,7 +118,7 @@ namespace DynastyOfHeroes.Mobile {
                 GUI.Label(new Rect(55,79,462,119),Project,title);
                 if(GUI.Button(new Rect(57,266,335,59),"New Game (MM)",button))StartStory(true);
                 if(GUI.Button(new Rect(57,340,335,59),"New Game (EN)",button))StartStory(false);
-                if(GUI.Button(new Rect(57,422,335,63),"VILLAGE ESCAPE · TEST",button))StartBattle();
+                if(GUI.Button(new Rect(57,422,335,63),"VILLAGE ESCAPE · TEST",button))StartBridge();
                 if(GUI.Button(new Rect(57,499,165,56),"Settings",button))mode=ScreenMode.Settings;
                 if(GUI.Button(new Rect(238,499,154,56),"Credits",button))mode=ScreenMode.Credits;
                 GUI.Label(new Rect(55,657,470,35),"Developed by Factory of Future",small);
@@ -116,8 +131,8 @@ namespace DynastyOfHeroes.Mobile {
                     GUI.Label(new Rect(81,189,787,310),lines[Mathf.Clamp(storyLine,0,lines.Length-1)],body);
                     GUI.Label(new Rect(82,546,355,33),"Page "+(storyLine+1)+" / "+lines.Length,small);
                     if(GUI.Button(new Rect(690,525,174,60),
-                        storyLine<lines.Length-1?"NEXT":"FINISH",button)){
-                        storyLine++;if(storyLine>=lines.Length)BackToMenu();
+                        storyLine<lines.Length-1?"NEXT":myanmar?"ရွာမှထွက်ပြေးရန်":"Village Escape",button)){
+                        storyLine++;if(storyLine>=lines.Length)StartBridge();
                     }
                     // This is script parity testing, NOT a completed Palace gameplay map.
                 }else if(mode==ScreenMode.Credits){
