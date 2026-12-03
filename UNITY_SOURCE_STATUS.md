@@ -1,54 +1,18 @@
-# Unity source transfer checklist
+# Native Unity rebuild progress — 2026-12-03
 
-## Repository separation
+**Target:** Finish a genuinely playable native Android version of the first two maps. **Priority:** Village Escape combat first; Palace Escape second.
 
-- Web/browser source of truth: `futurehubdeveloper/DynastyofHeros`, branch `main`.
-- Unity mobile source of truth: `futurehubdeveloper/UnityAndrioidMobile`, branch `main`.
-- Never copy Unity's generated Library/Temp/Build folders to GitHub.
-- Never put Unity scripts into the web site's root.
+| Module | Code uploaded to GitHub | Compiled in Unity | Play-tested on PC | Verified APK |
+| --- | --- | --- | --- | --- |
+| Native main menu + Settings + Credits | YES (basic) | NO | NO | NO |
+| Village Escape tactical board/rules | YES (playable-test candidate) | NO | NO | NO |
+| Unit movement and combat test figures | YES (procedural test rig) | NO | NO | NO |
+| Original GLB source models | YES (4 source GLBs) | NO | NO | NO |
+| Palace story sequence | PARTIAL text preview only | NO | NO | NO |
+| Full Palace Escape stealth gameplay | NO | NO | NO | NO |
+| Approved wallpaper asset in GitHub | NO (available in prior exported ZIP) | — | — | — |
+| Final quality 3D animation / facial expressions | NO | NO | NO | NO |
 
-## Latest prepared local Unity source inventory (Iteration 2)
+**What completion means:** A Unity project that opens cleanly, contains both fully playable maps, runs on Android, respects exact story and gameplay rules from the approved web game, and passes real device QA. This is **not finished yet**.
 
-```
-Assets/
-  Editor/
-    DOHBattleSelfTest.cs
-    DOHOriginalModelImport.cs
-    DOHCleanSetup.cs
-  Resources/
-    Media/
-      MainMenuParty.png
-    Characters/                  # originals imported separately
-  Scripts/
-    DOHCanonStory.cs
-    DOHPrototypeBiped.cs
-    DOHModelFactory.cs
-    DOHCleanGame.cs
-    DOHBattlePreview.cs
-    DOHCharacterPerformance.cs
-    DOHBattleRules.cs
-Packages/
-  manifest.json
-ProjectSettings/
-  ProjectVersion.txt
-README_START_HERE.md
-```
-
-**Status:** This inventory describes the previously prepared local `DOH_Unity_Rebuild_Iteration2_2026-12-02.zip` source. It does **not** mean that these files have already been committed to this repo. The game cannot be opened from this repository until the project source is transferred.
-
-## Original browser sources to preserve as references
-
-- `palace-opening.js`, `palace-language.js`: dialogue, Prince Saw escort and royal party escape.
-- `palace-motion.js`, `palace-walker.js`: former browser animation behavior.
-- `village-battle.js`, `village-escape.js`, `village-opening.js`: combat rules and story.
-- `assets/game/palace-models/*.glb`: existing basic rigged models (no recorded animation clips).
-- `assets/game/village-opening/*.glb`: existing rigged models.
-
-## Acceptance before Android release
-
-- First-load video -> approved six-character wallpaper -> functioning EN/MM menu.
-- Complete EN/MM dialogue, especially Prince Saw ordering aid and the loyal escort.
-- Door crossings only through doorways; no wall collision or window-exit bugs.
-- Grounded movement without foot sliding.
-- Battle action timings, targeting and turn outcomes validated against the browser rules.
-- Two-stage progression and Android build validated in Unity Editor.
+The separate website/browser repo \`futurehubdeveloper/DynastyofHeros\` remains untouched.
