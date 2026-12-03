@@ -6,6 +6,7 @@ on:
       - "Tests/RulesOnly/**"
       - ".github/workflows/village-rules.yml"
       - "Tests/SyntaxCheck/**"
+      - "global.json"
   workflow_dispatch:
 
 jobs:
