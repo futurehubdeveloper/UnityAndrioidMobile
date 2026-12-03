@@ -157,7 +157,7 @@ namespace DynastyOfHeroes.Mobile {
                     collision.DazeTurns=Mathf.Max(collision.DazeTurns,2);e.Targets.Add(collision);
                 }else if(Free(bx,by)){b.X=bx;b.Y=by;e.Knockback=true;}
             }else if(b.Standing&&(skill==VillageSkill.TripleThrust||skill==VillageSkill.DoubleThrust)&&
-                random.NextDouble()<(a.Enemy?.25:.50)){
+                random.NextDouble()<(a.Enemy ? 0.25 : 0.50)){
                 b.DazeTurns=Mathf.Max(b.DazeTurns,1);e.Dazed=true;
             }
             CheckResult();
