@@ -5,6 +5,7 @@ on:
       - "Assets/Scripts/DOHVillageRules.cs"
       - "Tests/RulesOnly/**"
       - ".github/workflows/village-rules.yml"
+      - "Tests/SyntaxCheck/**"
   workflow_dispatch:
 
 jobs:
@@ -17,3 +18,5 @@ jobs:
           dotnet-version: "8.0.x"
       - name: Compile and check native C# Village Escape rules
         run: dotnet run --project Tests/RulesOnly/DOH.RulesOnly.csproj --configuration Release
+      - name: Parse all Unity C# scripts using Roslyn (no Unity license required)
+        run: dotnet run --project Tests/SyntaxCheck/SyntaxCheck.csproj --configuration Release
