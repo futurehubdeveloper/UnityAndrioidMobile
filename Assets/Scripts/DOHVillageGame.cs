@@ -150,7 +150,7 @@ namespace DynastyOfHeroes.Mobile {
                 case Choice.Chop:return VillageSkill.MightyChop;
                 case Choice.Bash:return VillageSkill.ShoulderBash;
                 case Choice.Triple:return VillageSkill.TripleThrust;
-                case Choice.Hook:return VillageSkill.LeftHook;
+                case Choice.Hook:return selected!=null&&selected.NextHookRight?VillageSkill.RightHook:VillageSkill.LeftHook;
                 default:return VillageSkill.Normal;
             }
         }
