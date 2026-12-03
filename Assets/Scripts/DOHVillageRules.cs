@@ -87,7 +87,7 @@ namespace DynastyOfHeroes.Mobile {
         public List<Vector2Int> Path(VillageUnit mover,int x,int y,int maxSteps){
             var empty=new List<Vector2Int>();
             if(mover==null||!mover.Standing||!Free(x,y))return empty;
-            var origin=new Vector2Int(mover.X,mover.Y),goal=new Vector2Int(x,y);
+            Vector2Int origin=new Vector2Int(mover.X,mover.Y),goal=new Vector2Int(x,y);
             var queue=new Queue<Vector2Int>();var visited=new HashSet<Vector2Int>();
             var prev=new Dictionary<Vector2Int,Vector2Int>();
             queue.Enqueue(origin);visited.Add(origin);
