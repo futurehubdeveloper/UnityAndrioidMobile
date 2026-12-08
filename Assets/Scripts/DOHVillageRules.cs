@@ -204,9 +204,13 @@ namespace DynastyOfHeroes.Mobile {
             return e;
         }
         public bool Defend(VillageUnit u){if(!CanAct(u)||u.Acted)return false;u.Acted=true;u.Defending=true;return true;}
+        const int SupportCooldown = 5;
+        public static int SupportManaCost(VillageUnit u){return (u.MaxMP*15+99)/100;}
         public bool Valor(VillageUnit u){
             if(u!=General||!CanAct(u)||u.Acted||Round<ValorReady)return false;
-            u.Acted=true;ValorReady=Round+5;
+            int mana=SupportManaCost(u);
+            if(u.MP<mana)return false;
+            u.MP-=mana;u.Acted=true;ValorReady=Round+SupportCooldown;
             foreach(var a in Units)if(!a.Enemy&&a.Standing)a.ValorTurns=5;
             return true;
         }
@@ -218,6 +222,8 @@ namespace DynastyOfHeroes.Mobile {
         public bool Frenzy(){
             var c=Commander;
             if(!CanAct(c)||c.Acted||Round<3||Round<OrderReady)return false;
+            int mana=SupportManaCost(c);
+            if(c.MP<mana)return false;
             bool boosted=false;
             foreach(var u in Units){
                 if(!u.Enemy||u==c||!u.Standing||u.Level>=c.Level)continue;
@@ -227,7 +233,7 @@ namespace DynastyOfHeroes.Mobile {
                 u.MP=Mathf.RoundToInt(u.MaxMP*mp);boosted=true;
             }
             if(!boosted)return false;
-            c.Acted=true;OrderReady=Round+5;OrdersGiven++;return true;
+            c.MP-=mana;c.Acted=true;OrderReady=Round+SupportCooldown;OrdersGiven++;return true;
         }
         public VillageUnit WeakestInjuredGuard(){
             VillageUnit best=null;float bestHealth=2f;

@@ -241,7 +241,7 @@ namespace DynastyOfHeroes.Mobile {
                 if(guard.Disabled)continue;
                 if(guard.Id=="commander"&&battle.Frenzy()){
                     figures[guard].Act("frenzy",.9f);
-                    message="BATTLE FRENZY! Guards gain 10 levels, up to Lv60.";
+                    message="BATTLE FRENZY! Guards gain 10 levels, up to Lv60. −"+VillageCombat.SupportManaCost(guard)+" MP.";
                     yield return new WaitForSeconds(.8f);continue;
                 }
                 var target=Closest(guard);if(target==null)break;
@@ -329,9 +329,11 @@ namespace DynastyOfHeroes.Mobile {
                 Press(new Rect(25,227,143,50),"Move",()=>SetChoice(Choice.Move,"Tap a reachable free tile (3 steps)."));
                 Press(new Rect(180,227,143,50),"Attack",()=>SetChoice(Choice.Attack,"Tap an enemy within weapon reach."));
                 if(selected!=null&&selected.Id=="general"){
-                    Press(new Rect(25,294,298,49),"VALOR",()=>{
+                    int mana=VillageCombat.SupportManaCost(selected);
+                    string valorLabel="Valor · "+mana+" MP"+(battle.Round<battle.ValorReady?" · T"+battle.ValorReady:"");
+                    Press(new Rect(25,294,298,49),valorLabel,()=>{
                         if(battle.Valor(selected)){figures[selected].Act("valor",.9f);message="BATTLE! +10% ATK/DEF for five turns.";}
-                        else message="Valor unavailable.";});
+                        else message=selected.MP<mana?"Not enough MP for Valor.":"Valor unavailable.";});
                     Press(new Rect(25,352,298,49),"Left / Right Hook",()=>SetChoice(Choice.Hook,"Tap an adjacent enemy for a hook."));
                 }else if(selected!=null&&selected.Id=="tint"){
                     Press(new Rect(25,294,298,49),"Pa Khone Tite · Bash",()=>SetChoice(Choice.Bash,"Tap a guard to push and daze."));

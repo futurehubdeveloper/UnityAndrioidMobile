@@ -18,6 +18,11 @@ static class Program {
         Test(g.Path(g.General,9,5,3).Count==0,"cannot walk through well");
         Test(g.Path(g.General,14,1,3).Count==0,"cannot stand on commander");
 
+        g.General.MP=728;
+        Test(!g.Valor(g.General)&&g.ValorReady==1,"valor requires enough mana");
+        g.General.MP=g.General.MaxMP;
+        Test(g.Valor(g.General)&&g.General.MP==4131&&g.ValorReady==6,"valor costs 15% mana and has a five-turn cooldown");
+
         var bash=new VillageCombat(2);
         var tint=bash.Find("tint");var guard=bash.Find("guard-1");
         tint.X=8;tint.Y=7;guard.X=9;guard.Y=7;
@@ -35,7 +40,13 @@ static class Program {
         var frenzy=new VillageCombat(2);
         for(int i=0;i<2;i++){frenzy.BeginGuards();frenzy.FinishGuards();}
         frenzy.BeginGuards();
+        var commander=frenzy.Find("commander");
+        int commanderMP=commander.MP;
+        commander.MP=809;
+        Test(!frenzy.Frenzy()&&commander.MP==809&&frenzy.OrderReady==1,"frenzy requires enough mana");
+        commander.MP=commanderMP;
         Test(frenzy.Round==3&&frenzy.Frenzy(),"frenzy available by round 3");
+        Test(commander.MP==commanderMP-810,"frenzy consumes 15% of maximum mana");
         Test(frenzy.Find("guard-1").Level==55&&frenzy.OrderReady==8,"frenzy boosts level and cooldown");
 
         var escape=new VillageCombat(2);
